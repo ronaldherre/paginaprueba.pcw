@@ -1,0 +1,251 @@
+/* =============================
+   RESET Y CONFIGURACIÓN GLOBAL
+============================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #493b3b, #2e0f81);
+  color: #f0f0f0;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* =============================
+           HEADER Y NAV
+============================= */
+header {
+  background: linear-gradient(to right, #493b3b, #2e0f81);
+  padding: 1rem 0;
+  border-bottom: 2px solid #34417c;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  height: 60px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links li a {
+  font-weight: bold;
+  color: #f0f0f0;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #00ffd5;
+}
+
+/* =============================
+            HERO SECTION
+============================= */
+.hero {
+  background: linear-gradient(to right, #493b3b, #2e0f81);
+  padding: 4rem 0;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.text-content h1 {
+  font-size: 3rem;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.highlight {
+  color: #00ffd5;
+}
+
+.text-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  color: #ccc;
+}
+
+.btn {
+  background: #00ffd5;
+  color: #000000;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.btn:hover {
+  background-color: #00c6a2;
+}
+
+.image-content img {
+  border-radius: 12px;
+  box-shadow: 0 0 20px #00ffd570;
+}
+
+/* =============================
+     SECCIONES REUTILIZABLES
+============================= */
+section {
+  padding: 3rem 0;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #00ffd5;
+}
+
+.servicios-grid ul,
+.productos-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.servicios-grid li {
+  background-color: #694a4a;
+  padding: 1rem;
+  border-left: 4px solid #00ffd5;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #00ffd530;
+}
+
+/* Tarjetas de productos o bloques reutilizables */
+.card {
+  background-color: #e00000;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(18, 8, 105, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  color: #00ffd5;
+}
+
+.card p {
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+.card button {
+  background: #00ffd5;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 25px;
+  color: #212224;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #00c6a2;
+}
+
+/* =============================
+            FOOTER
+============================= */
+footer {
+  background: linear-gradient(to right, #493b3b, #2e0f81);
+  padding: 1.5rem 0;
+  text-align: center   ;
+  border-top: 2px solid #00ffd5;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+/* =============================
+          RESPONSIVE
+============================= */
+@media (max-width: 768px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .text-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .logo {
+    height: 50px;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+}
+
+
+.servicios-grid {
+  background: linear-gradient(to right, #493b3b, #2e0f81);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(75, 31, 31, 0.1);
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.testimonial {
+  background-color: #1183a0;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(105, 42, 42, 0.05);
+}

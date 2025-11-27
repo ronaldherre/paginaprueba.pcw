@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mis Proyectos — Agregar / Portafolio</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220aa;
+      --glass: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      --accent:#7c5cff;
+      --accent-2:#00d4ff;
+      --muted:#9aa4b2;
+      --radius:14px;
+      --glass-border: rgba(255,255,255,0.04);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 500px at 10% 10%, rgba(124,92,255,0.12), transparent 8%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(0,212,255,0.06), transparent 8%),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      gap:24px;
+      min-height:100vh;
+    }
+
+    .container{
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns: 380px 1fr;
+      gap:24px;
+    }
+
+    /* SIDEBAR / FORM */
+    .panel{
+      background: var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      backdrop-filter: blur(8px) saturate(120%);
+      border:1px solid var(--glass-border);
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;margin-bottom:12px
+    }
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:700
+    }
+    h1{font-size:18px;margin:0}
+    p.lead{margin:6px 0 18px;color:var(--muted);font-size:13px}
+
+    label{display:block;font-weight:600;font-size:13px;margin-top:10px}
+    input[type=text],textarea,select{
+      width:100%;padding:10px 12px;margin-top:6px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;font-size:14px
+    }
+    textarea{min-height:90px;resize:vertical}
+    .row{display:flex;gap:10px}
+    .small{flex:1}
+
+    .-btn{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#051424}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+    .actions{display:flex;gap:10px;margin-top:14px}
+
+    /* PREVIEW */
+    .main{
+      display:flex;flex-direction:column;gap:18px
+    }
+    .toolbar{display:flex;align-items:center;justify-content:space-between}
+    .search{
+      display:flex;align-items:center;background:var(--card);padding:8px 12px;border-radius:12px;gap:8px;border:1px solid var(--glass-border);
+    }
+    .grid{
+      display:grid;grid-template-columns: repeat(auto-fill,minmax(240px,1fr));gap:16px
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+      border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:10px
+    }
+    .thumb{height:140px;border-radius:10px;background:linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.4));display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .meta{display:flex;align-items:center;justify-content:space-between}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;font-size:12px;color:var(--muted)}
+
+    .muted{color:var(--muted);font-size:13px}
+    .empty{padding:60px;border-radius:12px;text-align:center;color:var(--muted);border:1px dashed rgba(255,255,255,0.03)}
+
+    /* responsive */
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr;}
+      .panel{order:2}
+      .main{order:1}
+    }
+
+    /* tiny utilities */
+    .flex{display:flex;gap:8px;align-items:center}
+    a.link{color:var(--accent);font-weight:700;text-decoration:none}
+    .controls{display:flex;gap:8px}
+    .icon{width:18px;height:18px;display:inline-block}
+    .danger{background:transparent;border:1px solid rgba(255,80,80,0.14);color:#ff9191}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="panel" aria-labelledby="form-title">
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <h1 id="form-title">Agregar proyecto</h1>
+          <p class="lead">Llena los datos y dale al botón — se guardará en tu navegador.</p>
+        </div>
+      </div>
+
+      <form id="project-form">
+        <label for="title">Título</label>
+        <input id="title" type="text" placeholder="Mi proyecto genial" required />
+
+        <label for="description">Descripción</label>
+        <textarea id="description" placeholder="Qué hace, por qué importa..."></textarea>
+
+        <div class="row">
+          <div class="small">
+            <label for="tech">Tecnologías (separadas por comas)</label>
+            <input id="tech" type="text" placeholder="React, Node, CSS" />
+          </div>
+          <div style="width:120px">
+            <label for="year">Año</label>
+            <input id="year" type="text" placeholder="2025" />
+          </div>
+        </div>
+
+        <label for="link">Enlace (opcional)</label>
+        <input id="link" type="text" placeholder="https://github.com/usuario/proyecto" />
+
+        <label for="image">URL imagen (opcional)</label>
+        <input id="image" type="text" placeholder="https://.../imagen.jpg" />
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" id="save-btn">Agregar proyecto</button>
+          <button class="btn btn-ghost" type="button" id="clear-btn">Limpiar todo</button>
+        </div>
+      </form>
+
+      <p style="margin-top:14px;font-size:13px;color:var(--muted)">Nota: los proyectos se guardan en <strong>localStorage</strong> de este navegador. Puedes exportar o borrar cuando quieras.</p>
+
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button id="export-btn" class="btn btn-ghost" title="Exportar JSON">Exportar JSON</button>
+        <button id="import-btn" class="btn btn-ghost" title="Importar JSON">Importar JSON</button>
+        <input id="import-file" type="file" accept="application/json" style="display:none" />
+      </div>
+
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <div class="flex">
+          <div style="font-weight:700">Mis proyectos</div>
+          <div class="muted">— vista rápida</div>
+        </div>
+        <div class="search">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input id="q" placeholder="Buscar título o tecnología" style="background:transparent;border:none;outline:none;color:inherit;width:220px" />
+        </div>
+      </div>
+
+      <div id="board" class="grid" aria-live="polite">
+        <!-- cards se insertan aquí -->
+      </div>
+
+    </main>
+  </div>
+
+  <template id="card-tpl">
+    <article class="card">
+      <div class="thumb"><img alt="thumb"/></div>
+      <div>
+        <div class="meta">
+          <div>
+            <div class="title" style="font-weight:700"></div>
+            <div class="muted small-desc"></div>
+          </div>
+          <div class="controls">
+            <button class="btn btn-ghost btn-edit" title="Editar">✏️</button>
+            <button class="btn danger btn-del" title="Eliminar">🗑️</button>
+          </div>
+        </div>
+      </div>
+      <div class="tags"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="muted year"></div>
+        <a class="link link-out" target="_blank" rel="noopener">Ver</a>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    // Manejo simple de proyectos con localStorage
+    const STORAGE_KEY = 'mis_proyectos_v1';
+    const form = document.getElementById('project-form');
+    const board = document.getElementById('board');
+    const tpl = document.getElementById('card-tpl');
+    const q = document.getElementById('q');
+
+    function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+
+    function load(){
+      try{return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')}
+      catch(e){return []}
+    }
+    function save(arr){localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));}
+
+    function render(filter){
+      const items = load();
+      board.innerHTML='';
+      const list = items.filter(it=>{
+        if(!filter) return true;
+        const s = filter.toLowerCase();
+        return it.title.toLowerCase().includes(s) || (it.tech||'').toLowerCase().includes(s);
+      });
+      if(list.length===0){
+        const empty = document.createElement('div');empty.className='empty';empty.textContent='No hay proyectos aún. Añade uno desde la izquierda.';board.appendChild(empty);return
+      }
+      list.reverse().forEach(it=>{
+        const el = tpl.content.cloneNode(true);
+        const card = el.querySelector('.card');
+        card.querySelector('.title').textContent = it.title;
+        card.querySelector('.small-desc').textContent = it.description || '';
+        card.querySelector('.year').textContent = it.year || '';
+        const img = card.querySelector('img');
+        if(it.image) img.src = it.image; else img.src = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='100%' height='100%' fill='%230b1220'/><text x='50%' y='50%' fill='%237c5cff' font-size='28' text-anchor='middle' dominant-baseline='middle'>${escapeHtml(it.title||'Proyecto')}</text></svg>`)}`;
+        const tags = card.querySelector('.tags'); tags.innerHTML='';
+        (it.tech||'').split(',').map(t=>t.trim()).filter(Boolean).slice(0,5).forEach(t=>{const s=document.createElement('span');s.className='tag';s.textContent=t;tags.appendChild(s)});
+        const btnDel = card.querySelector('.btn-del');
+        btnDel.addEventListener('click',()=>{ if(confirm('¿Eliminar proyecto?')){ deleteProject(it.id); }});
+        const btnEdit = card.querySelector('.btn-edit');
+        btnEdit.addEventListener('click',()=>{ populateForm(it); window.scrollTo({top:0,behavior:'smooth'}) });
+        const link = card.querySelector('.link-out');
+        link.href = it.link || '#';
+        link.style.pointerEvents = it.link ? 'auto' : 'none';
+        link.textContent = it.link ? 'Abrir' : 'Sin enlace';
+
+        board.appendChild(el);
+      })
+    }
+
+    function escapeHtml(str){ return String(str).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]}); }
+
+    function addProject(obj){
+      const arr = load(); arr.push(obj); save(arr); render(q.value);
+    }
+    function updateProject(id, data){
+      const arr = load(); const idx = arr.findIndex(x=>x.id===id); if(idx!==-1){arr[idx]=Object.assign(arr[idx],data); save(arr); render(q.value);}
+    }
+    function deleteProject(id){ const arr = load(); save(arr.filter(x=>x.id!==id)); render(q.value); }
+
+    function populateForm(it){
+      document.getElementById('title').value = it.title || '';
+      document.getElementById('description').value = it.description || '';
+      document.getElementById('tech').value = it.tech || '';
+      document.getElementById('year').value = it.year || '';
+      document.getElementById('link').value = it.link || '';
+      document.getElementById('image').value = it.image || '';
+      document.getElementById('save-btn').textContent = 'Guardar cambios';
+      document.getElementById('save-btn').dataset.edit = it.id;
+    }
+
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const id = document.getElementById('save-btn').dataset.edit;
+      const data = {
+        title: document.getElementById('title').value.trim()||'Proyecto sin título',
+        description: document.getElementById('description').value.trim(),
+        tech: document.getElementById('tech').value.trim(),
+        year: document.getElementById('year').value.trim(),
+        link: document.getElementById('link').value.trim(),
+        image: document.getElementById('image').value.trim(),
+      };
+      if(id){ updateProject(id,data); delete document.getElementById('save-btn').dataset.edit; document.getElementById('save-btn').textContent='Agregar proyecto'; form.reset(); }
+      else{ addProject(Object.assign({id:uid(),created:Date.now()},data)); form.reset(); }
+    })
+
+    document.getElementById('clear-btn').addEventListener('click',()=>{
+      if(confirm('¿Borrar todos los proyectos? Esta acción no se puede deshacer.')){ localStorage.removeItem(STORAGE_KEY); render(); }
+    })
+
+    q.addEventListener('input',()=>render(q.value));
+
+    document.getElementById('export-btn').addEventListener('click',()=>{
+      const data = JSON.stringify(load(),null,2);
+      const blob = new Blob([data],{type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');a.href=url;a.download='proyectos.json';a.click();URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('import-btn').addEventListener('click',()=>document.getElementById('import-file').click());
+    document.getElementById('import-file').addEventListener('change',async e=>{
+      const file = e.target.files && e.target.files[0]; if(!file) return; try{
+        const text = await file.text(); const arr = JSON.parse(text);
+        if(!Array.isArray(arr)) throw new Error('JSON inválido');
+        save(arr); render(); alert('Importado con éxito');
+      }catch(err){ alert('Error al importar: '+err.message) }
+      e.target.value='';
+    });
+
+    // Carga inicial
+    render();
+  </script>
+</body>
+</html>
